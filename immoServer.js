@@ -13,7 +13,7 @@ if (!fs.existsSync(DATA_FILE)) fs.writeFileSync(DATA_FILE, '[]', 'utf8');
 const getLeads = () => { try { return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); } catch { return []; } };
 const saveLead = (l) => { const list = getLeads(); list.unshift(l); fs.writeFileSync(DATA_FILE, JSON.stringify(list, null, 2), 'utf8'); };
 
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'home.html')));gap:16px}.b{background:#1e293b;border:1px solid #334155;padding:18px;border-radius:12px}.b h3{color:#38bdf8;margin-top:0}.pr{background:#1e293b;border:2px solid #0284c7;border-radius:14px;padding:24px;text-align:center;margin-top:30px}.price{font-size:34px;font-weight:800;color:#38bdf8;margin:6px 0}footer{text-align:center;padding:20px;color:#94a3b8;font-size:13px;border-top:1px solid #1e293b;margin-top:35px}footer a{color:#38bdf8;text-decoration:none}</style></head><body><header><span class="tag">🏢 SaaS Agences Immobilières France</span><h1>Transformez votre vitrine fermée en apporteur de visites 24h/24</h1><p class="lead">Un QR Code sur chaque fiche vitrine. Les passants scannent le soir ou le week-end et demandent une visite en 15 secondes (100 % RGPD).</p><div class="btns"><a class="btn p" href="/scan?agence=Agence%20Immo%20Centre&bien=Maison%204%20chambres%20-%20215%20000%20EUR">📱 Tester la vue Client (Scan QR)</a><a class="btn s" href="/dashboard">📊 Espace Agence & Générateur QR</a></div></header><div class="c"><div class="g"><div class="b"><h3>🌙 Captez hors horaires</h3><p>70 % des passants regardent votre vitrine le soir ou le dimanche. Ne les laissez plus repartir sans laisser leur numéro.</p></div><div class="b"><h3>🖨️ Affichette QR imprimable</h3><p>Générez en 5 secondes une affichette QR code prête à glisser sur vos annonces vitrine ou panneaux « À Vendre ».</p></div><div class="b"><h3>⚖️ 100 % RGPD & Loi Hoguet</h3><p>Consentement explicite obligatoire. Aucune commission sur vos ventes : abonnement logiciel fixe.</p></div></div><div class="pr"><span class="tag" style="background:#059669;color:#fff">Offre Lancement Agences Locales</span><div class="price">39,00 € TTC <span style="font-size:15px;font-weight:normal;color:#94a3b8">/ mois</span></div><p><strong>0 % de commission</strong> • Sans engagement • <strong>14 jours d'essai gratuit sans CB</strong> • QR codes illimités</p><a class="btn p" href="/dashboard" style="display:inline-block;margin-top:8px">Créer mon premier QR Code Vitrine</a></div></div><footer>VitrineImmo QR par <strong>Salsabil Tech</strong> • <a href="/legal">Mentions Légales, CGU/CGV & RGPD</a></footer></body></html>`));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'home.html')));
 
 app.get('/scan', (req, res) => {
   const agence = req.query.agence || 'Agence Immobilière Démo';
@@ -47,6 +47,7 @@ app.get('/legal', (req, res) => {
 
 app.get('/qr.png', async (req, res) => { res.type('png').send(await QRCode.toBuffer(req.query.u || 'http://localhost:5003/scan')); });
 app.listen(PORT, () => console.log(`VitrineImmo QR prêt sur http://localhost:${PORT}`));
+
 
 
 
