@@ -1,0 +1,407 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dar3D Maroc</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <style>
+    :root { --p: #0f766e; --d: #111827; --a: #d97706; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: var(--d); }
+    header { background: var(--d); color: #fff; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: 800; }
+    .logo span { color: #2dd4bf; }
+    .badge { background: rgba(45,212,191,0.15); color: #2dd4bf; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; }
+    .hero { background: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 118, 110, 0.78)), url('/hero-riad.jpg') center/cover no-repeat; color: #fff; padding: 45px 5%; text-align: center; }
+    .hero h1 { margin: 0 0 10px; font-size: 2rem; }
+    .box { background: #fff; max-width: 750px; margin: 22px auto 0; padding: 16px; border-radius: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    .box select, .box button { padding: 12px 16px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+    .box button { background: var(--a); color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    .container { max-width: 1120px; margin: 35px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+    .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+    .top { background: #1e293b; color: #fff; padding: 20px; }
+    .tag { background: var(--a); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .tag.vente { background: #2563eb; }
+    .body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .price { font-size: 1.5rem; font-weight: 800; color: var(--p); margin: 10px 0; }
+    .lock { background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 14px; border-left: 3px solid var(--p); color: #475569; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 8px; color: #fff; font-size: 0.95rem; }
+    .b3d { background: var(--d); }
+    .bbook { background: var(--p); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99; align-items: center; justify-content: center; padding: 15px; }
+    .mc { background: #fff; width: 100%; max-width: 880px; border-radius: 14px; padding: 22px; position: relative; }
+    .close { position: absolute; right: 18px; top: 12px; font-size: 1.6rem; cursor: pointer; font-weight: bold; }
+    #pano { width: 100%; height: 420px; border-radius: 10px; margin-top: 12px; }
+    .tabs button { margin: 8px 6px 0 0; padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer; background: #f8fafc; font-weight: 600; }
+    input { width: 100%; padding: 11px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .recap { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 14px; border-radius: 8px; margin: 12px 0; }
+  .hero { background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.65)), url('/hero-riad.jpg') center/cover no-repeat !important; padding: 75px 5% !important; }
+   .box button, button[onclick*="mp"] { background: #d97706 !important; color: #fff !important; border: none !important; padding: 12px 20px !important; border-radius: 8px !important; font-weight: 700 !important; cursor: pointer !important; }
+  .hero { background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.65)), url('/hero-riad.jpg') center/cover no-repeat !important; padding: 75px 5% !important; }
+  .hero { background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35)), url('/hero-riad.jpg') center center/cover no-repeat !important; min-height: 580px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 60px 5% !important; } .hero h1, .hero p { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important; }
+  </style>
+<link rel="stylesheet" href="/style.css"><style>
+  #btnSubP {
+    display: block !important;
+    width: 100% !important;
+    padding: 14px 20px !important;
+    margin-top: 16px !important;
+    background: #d97706 !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    transition: background 0.2s !important;
+    text-align: center !important;
+  }
+  #btnSubP:hover {
+    background: #b45f04 !important;
+  }
+  #btnSubP:disabled {
+    background: #555555 !important;
+    cursor: not-allowed !important;
+  }
+  #mproprio {
+    background: rgba(0, 0, 0, 0.85) !important;
+  }
+</style>
+<style>
+  form button[type="submit"],
+  form button:last-of-type,
+  #btnSubP {
+    display: block !important;
+    width: 100% !important;
+    padding: 14px 20px !important;
+    margin-top: 16px !important;
+    background: #d97706 !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    text-align: center !important;
+    opacity: 1 !important;
+    appearance: none !important;
+  }
+  form button[type="submit"]:hover,
+  #btnSubP:hover {
+    background: #b45f04 !important;
+  }
+</style>
+<style>
+  .consent-row {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+    font-size: .82rem !important;
+    color: #334155 !important;
+    line-height: 1.45 !important;
+    cursor: pointer !important;
+    text-align: left !important;
+  }
+  .consent-row input[type="checkbox"] {
+    width: auto !important;
+    margin-top: 4px !important;
+    flex-shrink: 0 !important;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Dar<span>3D</span> Maroc</div>
+  <div class="badge">&#128737; Biens v&eacute;rifi&eacute;s en 3D &bull; Mise en relation s&eacute;curis&eacute;e</div>
+<button onclick="document.getElementById('mp').style.display='flex'" style="background:#d97706;color:#fff;border:none;padding:9px 15px;border-radius:8px;font-weight:700;cursor:pointer">+ D&eacute;poser mon bien (Propri&eacute;taire)</button></header>
+<section class="hero">
+  <h1>Visitez votre bien au Maroc en 3D, avant de vous d&eacute;placer.</h1>
+  <p>Villas, riads et appartements en visite virtuelle 360&deg;, pour r&eacute;server ou acheter l'esprit tranquille.</p>
+  <div class="box">
+    <select id="ft"><option value="all">Location</option><option value="location">Location</option></select>
+    <select id="fv"><option value="all">Toutes les villes</option><option value="Marrakech">Marrakech</option><option value="Tanger">Tanger</option><option value="Agadir">Agadir</option><option value="Oujda">Oujda</option><option value="Fes">Fes</option><option value="Essaouira">Essaouira</option><option value="Casablanca">Casablanca</option><option value="Rabat">Rabat</option><option value="Chefchaouen">Chefchaouen</option><option value="Ifrane">Ifrane</option><option value="Ouarzazate">Ouarzazate</option><option value="Merzouga">Merzouga</option><option value="Dakhla">Dakhla</option><option value="Al Hoceima">Al Hoceima</option></select>
+    <button onclick="filtre()">Trouver mon bien</button>
+  </div>
+</section>
+<div class="container"><div id="grid" class="grid"></div></div>
+<div id="m3d" class="modal"><div class="mc"><span class="close" onclick="cm('m3d')">&times;</span><h2 id="t3d" style="margin:0">Visite 3D</h2><div id="tabs" class="tabs"></div><div id="pano"></div></div></div>
+<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone ou Email"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><div style="font-size:.78rem;color:#0f766e;font-weight:600;text-align:center;margin-bottom:6px;">🔒 Mise en relation avec des clients&bull; Contact d&eacute;bloqu&eacute; aussit&ocirc;t</div><button class="btn bbook">Payer l'acompte &amp; D&eacute;bloquer</button></form></div></div>
+<script>
+  let all=[],cur=null,v=null;
+  async function load(){const r=await fetch('/api/biens');all=await r.json();show(all)}
+  function show(l){if(!l.length){document.getElementById('grid').innerHTML='<div style="grid-column:1/-1;background:#fff;padding:40px 20px;border-radius:14px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.06);"><h2 style="margin-top:0;color:#0f172a;">Nouvelle s&eacute;lection immobili&egrave;re en cours de lancement au Maroc</h2><p style="color:#475569;max-width:540px;margin:10px auto 20px;">Vous &ecirc;tes propri&eacute;taire d&apos;une villa, d&apos;un riad ou d&apos;un appartement ? Publiez gratuitement votre bien d&egrave;s maintenant pour b&eacute;n&eacute;ficier de nos visites virtuelles 3D et de notre client&egrave;le europ&eacute;enne.</p><button onclick="document.getElementById(\'mp\').style.display=\'flex\'" style="background:#d97706;color:#fff;border:none;padding:13px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:1rem;">+ D&eacute;poser mon bien gratuitement</button></div>';return;}document.getElementById('grid').innerHTML=l.map(b=>`<div class="card">${(b.photos && b.photos[0]) ? `<img src="${b.photos[0]}" style="width:100%;height:170px;object-fit:cover;display:block;" alt="${b.titre}"/>` : ""}<div class="top"><span class="tag ${b.type}">${b.type}</span><h3 style="margin:10px 0 4px">${b.titre}</h3><small>&#128205; ${b.ville} &bull; ${b.surface} &bull; ${b.chambres} ch.</small></div><div class="body"><div><div class="price">${b.prix.toLocaleString()} &euro; <small style="font-size:.85rem;font-weight:400">${b.unite}</small></div><p style="font-size:.9rem;color:#475569">${b.description}</p><div class="lock">&#128274; Coordonn&eacute;es propri&eacute;taire prot&eacute;g&eacute;es jusqu'&agrave; r&eacute;servation.</div></div><div><button class="btn b3d" onclick="o3d('${b.id}')">&#129405; Visite Guid&eacute;e 3D</button><button class="btn bbook" onclick="ob('${b.id}')">&#128197; Contacter / Demander des infos</button></div></div></div>`).join('')}
+  function filtre(){const t=document.getElementById('ft').value,vi=document.getElementById('fv').value;show(all.filter(b=>(t=='all'||b.type==t)&&(vi=='all'||b.ville==vi)))}
+  function o3d(id){const b=all.find(x=>x.id==id);document.getElementById('t3d').innerText=b.titre;document.getElementById('m3d').style.display='flex';const sc={};b.scenes3D.forEach(s=>sc[s.id]={title:s.nom,type:'equirectangular',panorama:s.panorama,hotSpots:s.hotspots});document.getElementById('tabs').innerHTML=b.scenes3D.map(s=>`<button onclick="v.loadScene('${s.id}')">&#128205; ${s.nom}</button>`).join('');if(v)v.destroy();v=pannellum.viewer('pano',{default:{firstScene:b.scenes3D[0].id,autoLoad:true},scenes:sc})}
+  function ob(id){cur=all.find(x=>x.id==id);document.getElementById('bt').innerText=cur.titre;document.getElementById('nn').style.display=cur.type=='location'?'block':'none';calc();document.getElementById('mb').style.display='flex'}
+  function calc(){const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com = cur.type == 'location' ? Math.round(tot*(cur.commissionPct/100)) : 29;document.getElementById('recap').innerHTML=cur.type=='location'?`Total : ${tot} &euro;<br>&#9989; Acompte s&eacute;curis&eacute; (${cur.commissionPct}%) : <b>${com} &euro;</b><br>Solde sur place : ${tot-com} &euro;`:`Prix : ${tot.toLocaleString()} &euro;<br>&#128196; Commission s&eacute;curis&eacute;e (${cur.commissionPct}%) : <b>${com.toLocaleString()} &euro;</b>`}
+  async function sub(e){
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.innerText = 'Redirection paiement sécurisé...';
+    btn.disabled = true;
+    const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com = cur.type == 'location' ? Math.round(tot*(cur.commissionPct/100)) : 29;
+    const r = await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bienId:cur.id,bienTitre:cur.titre,type:cur.type,clientNom:document.getElementById('cn').value,clientTel:document.getElementById('ct').value,datesOuBudget:cur.type=='location'?n+' nuits':'Achat FAI',montantTotal:tot,commissionSecurisee:com})});
+    const data = await r.json();
+    if(data.checkoutUrl){ window.location.href = data.checkoutUrl; return; }
+    alert('Demande enregistrée !');
+    btn.disabled = false;
+    cm('mb');
+  }
+  function cm(id){document.getElementById(id).style.display='none'}
+  load();
+</script><div id="mp" class="modal" style="align-items:flex-start;padding-top:25px;">
+  <div class="mc" style="max-width:560px;margin:auto;line-height:1.45;">
+    <span class="close" onclick="cm('mp')">&times;</span>
+    <h2 style="margin-top:4px;margin-bottom:4px;">Proposer votre bien sur Dar3D</h2>
+    <p style="font-size:.85rem;color:#475569;margin-top:0;"><p style="font-size:.82rem;color:#d97706;font-weight:600;margin:0 0 8px;">Plateforme en phase de lancement : les annonces sont publi&eacute;es apr&egrave;s validation manuelle.</p>
+0 % de commission sur vos r&eacute;servations. D&eacute;posez vos photos : notre syst&egrave;me cr&eacute;e votre fiche et une galerie photos. Avec des photos panoramiques 360&deg;, il g&eacute;n&egrave;re une visite virtuelle navigable.</p>
+
+    
+
+    <form onsubmit="subP(event)">
+      <div id="encadreCommissionFinal" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin:10px 0 14px;font-size:.84rem;color:#1e293b;text-align:left;">
+  <strong style="color:#0f172a;display:block;margin-bottom:6px;">Comment &ccedil;a marche (0 % de commission sur vos r&eacute;servations) :</strong>
+  <ul style="margin:0;padding-left:18px;line-height:1.55;">
+    <li><strong>1. D&eacute;posez vos photos (jusqu'&agrave; 15) :</strong> galerie photos automatique, ou visite virtuelle navigable 360&deg; avec vos photos panoramiques</li>
+    <li><strong>2. 3 mois 100 % gratuits d&egrave;s votre inscription :</strong> aucun paiement automatique ; sans abonnement &agrave; la fin des 3 mois, votre annonce est simplement masqu&eacute;e sans frais</li>
+    <li><strong>3. Ensuite (sans engagement) :</strong> <strong>15 &euro; ou 160 DH / mois</strong> (1 bien) ou <strong>49 &euro; ou 530 DH / mois</strong> (agence jusqu'&agrave; 10 biens) &mdash; r&eacute;siliation libre &agrave; tout moment par simple message WhatsApp ou e-mail</li>
+  </ul>
+</div>
+<input id="pt" required placeholder="Titre de l'annonce (ex: Villa piscine Marrakech)"/>
+      
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1.2;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Transaction</label>
+          <select id="pty" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #cbd5e1;border-radius:8px">
+            <option value="location">Location</option>
+            
+          </select>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Ville</label>
+          <input id="pv" required placeholder="Ex: Marrakech" style="margin-top:4px;"/>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1.2;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Prix (&euro;/nuit ou &euro;)</label>
+          <input type="number" id="pp" required placeholder="Ex: 150" style="margin-top:4px;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Surface (m&sup2;)</label>
+          <input id="ps" placeholder="Surface m&sup2;" style="margin-top:4px;"/>
+        </div>
+        <div style="flex:0.8;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Ch.</label>
+          <input type="number" id="pc" placeholder="Ch." min="0" style="margin-top:4px;"/>
+        </div>
+      </div>
+
+      <label style="font-size:.82rem;font-weight:700;display:block;margin-top:4px;">Visite 3D &amp; Photos du bien :</label>
+      <select id="p_choix3d" onchange="document.getElementById('ppa').style.display = this.value === 'oui' ? 'block' : 'none'" style="width:100%;padding:10px;margin:4px 0 8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
+        <option value="non">Pas de lien 3D, j'envoie des photos</option>
+        <option value="oui">J'ai d&eacute;j&agrave; un lien panoramique 360&deg;</option>
+      </select>
+      <input id="ppa" style="display:none;" placeholder="Collez votre lien 360&deg; (https://...)"/>
+
+      <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:8px;margin-bottom:10px;">
+        <label style="font-size:.8rem;font-weight:700;color:#0f172a;display:block;margin-bottom:4px;">📸 Ajouter des photos du bien (max 15 photos) :</label>
+        <input type="file" id="p_photos" accept="image/*" multiple style="margin:0;padding:4px;font-size:.82rem;border:none;"/>
+      </div>
+
+      <textarea id="pd" required rows="2" placeholder="Description du bien (quartier, piscine, &eacute;quipements...)" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></textarea>
+<input id="pnom" required placeholder="Votre Nom &amp; Pr&eacute;nom (masqu&eacute; au public)"/>
+      <input id="ptel" required placeholder="Votre T&eacute;l&eacute;phone ou Email (masqu&eacute; au public)"/>
+      <input type="hidden" id="padr" value="Collectee a la reservation">
+
+      
+
+      
+<div style="margin-top:12px;">
+  <label style="display:block;font-size:.82rem;font-weight:600;color:#0f172a;margin-bottom:4px;">N&deg; d'autorisation de location touristique (si applicable)</label>
+  <input type="text" id="p_verif_txt" placeholder="Ex: Autorisation locale ou classement touristique (optionnel)" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;">
+</div>
+
+<label class="consent-row">
+  <input type="checkbox" id="consentCgu" required>
+  <span>J'accepte les conditions g&eacute;n&eacute;rales (CGU), l'offre vitrine (3 mois gratuits puis abonnement sans engagement r&eacute;siliable par WhatsApp/e-mail, 0 % de commission) et le traitement de mes donn&eacute;es selon la politique de confidentialit&eacute;.</span>
+</label>
+
+<label class="consent-row">
+  <input type="checkbox" id="certifLegale" required>
+  <span>Je certifie &ecirc;tre le propri&eacute;taire ou mandataire autoris&eacute; et disposer des autorisations l&eacute;gales requises (notamment la loi 80-14 pour la location touristique).</span>
+</label>
+<button type="submit" id="btnSubP" style="display:block !important;width:100% !important;padding:15px 20px !important;margin-top:18px !important;background:#d97706 !important;color:#ffffff !important;font-size:16px !important;font-weight:700 !important;border:none !important;border-radius:10px !important;cursor:pointer !important;text-align:center !important;">Envoyer pour v&eacute;rification</button>
+    </form>
+  </div>
+</div>
+<script>
+  function toBase64(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 800;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.7));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function subP(e){
+    e.preventDefault();
+    const btn = document.getElementById('btnSubP');
+    btn.innerText = 'Envoi des photos et données...';
+    btn.disabled = true;
+
+    const photoFiles = Array.from(document.getElementById('p_photos').files).slice(0, 15);
+    const photosB64 = await Promise.all(photoFiles.map(f => toBase64(f)));
+
+    const verifFile = document.getElementById('p_verif_img').files[0];
+    const verifB64 = verifFile ? await toBase64(verifFile) : '';
+
+    const aLien = document.getElementById('p_choix3d').value === 'oui';
+    await fetch('/api/proprio/biens',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        titre:document.getElementById('pt').value,
+        type:document.getElementById('pty').value,
+        ville:document.getElementById('pv').value,
+        prix:document.getElementById('pp').value,
+        surface:document.getElementById('ps').value,
+        chambres:document.getElementById('pc').value,
+        panoramaUrl: aLien ? document.getElementById('ppa').value : '',
+        photos: photosB64,
+        justificatifTexte: document.getElementById('p_verif_txt').value,
+        justificatifImg: verifB64,
+        description:document.getElementById('pd').value,
+        proprioNom:document.getElementById('pnom').value,
+        proprioTel:document.getElementById('ptel').value,
+        proprioAdresse:document.getElementById('padr').value
+      })
+    });
+    e.target.reset();
+    document.getElementById('ppa').style.display = 'none';
+    btn.innerText = 'Envoyer mon bien vérifié';
+    btn.disabled = false;
+    cm('mp');
+    alert('Félicitations ! Votre bien et vos justificatifs ont bien été enregistrés sur Dar3D Maroc.');
+    load();
+  }
+</script>
+
+<footer style="background:#111827;color:#94a3b8;text-align:center;padding:28px 5%;margin-top:50px;font-size:.85rem;">
+  <div style="margin-bottom:10px;">
+    <strong style="color:#fff;">Dar3D Maroc</strong> &mdash; Plateforme de mise en relation digitale &amp; visites virtuelles 360&deg;
+  </div>
+  <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:12px;">
+    <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'" style="color:#2dd4bf;text-decoration:none;font-weight:600;">Mentions L&eacute;gales &amp; CGU</a>
+    <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'" style="color:#2dd4bf;text-decoration:none;font-weight:600;">Politique de Confidentialit&eacute; (RGPD)</a>
+  </div>
+  <div style="font-size:.78rem;color:#64748b;">&copy; 2026 Dar3D Maroc. Tous droits r&eacute;serv&eacute;s.</div>
+</footer>
+
+<div id="mcgu" class="modal" style="align-items:flex-start;padding-top:30px;">
+  <div id="blocCGUPropre" style="max-width:900px;margin:24px auto;padding:18px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;color:#cbd5e1;font-size:.82rem;line-height:1.6;text-align:left;">
+  <h3 style="color:#ffffff;margin-top:0;font-size:1rem;">Conditions G&eacute;n&eacute;rales d'Utilisation (CGU) &amp; Confidentialit&eacute; &mdash; Dar3D Maroc</h3>
+  <p><strong>1. &Eacute;diteur &amp; Statut :</strong> La plateforme vitrine <strong>Dar3D Maroc</strong> (accessible sur <em>onrender.com</em>) est &eacute;dit&eacute;e par <strong>Lahcen</strong> (micro-entreprise en cours d'immatriculation en France avec d&eacute;but d'activit&eacute; au 1er janvier 2027). Contact : <strong>damifood.contact@gmail.com</strong> | WhatsApp : <strong>+33 6 22 05 67 66</strong>.</p>
+  <p><strong>2. R&ocirc;le de vitrine (0 % de commission) :</strong> Dar3D Maroc agit exclusivement en tant que prestataire technique d'h&eacute;bergement d'annonces et de visites virtuelles 360&deg;. La plateforme ne per&ccedil;oit <strong>aucune commission (0 %)</strong> sur les r&eacute;servations ou locations et n'intervient pas dans les transactions entre voyageurs et propri&eacute;taires.</p>
+  <p><strong>3. P&eacute;riode gratuite &amp; Abonnement sans engagement :</strong> Chaque annonce b&eacute;n&eacute;ficie de <strong>3 mois gratuits</strong> &agrave; compter de sa validation. Aucun pr&eacute;l&egrave;vement automatique n'est effectu&eacute; : &agrave; l'issue des 3 mois, sans souscription &agrave; un abonnement vitrine (<strong>15 &euro; ou 160 DH/mois</strong> pour 1 bien ; <strong>49 &euro; ou 530 DH/mois</strong> pour les agences jusqu'&agrave; 10 biens), l'annonce est simplement masqu&eacute;e sans frais. L'abonnement est sans engagement et r&eacute;siliable &agrave; tout moment par simple message WhatsApp ou e-mail.</p>
+  <p><strong>4. Responsabilit&eacute; de l'annonceur (Loi 80-14) :</strong> Le propri&eacute;taire ou mandataire certifie disposer des droits de publication ainsi que des autorisations administratives et touristiques requises au Maroc (notamment au titre de la loi 80-14).</p>
+  <p><strong>5. Donn&eacute;es personnelles :</strong> Les informations collect&eacute;es (nom, t&eacute;l&eacute;phone, descriptif et photos du bien) sont utilis&eacute;es uniquement pour la gestion et la publication de l'annonce. Aucun document d'identit&eacute; (CIN) ni titre foncier n'est stock&eacute;. Vous pouvez demander la modification ou la suppression de vos donn&eacute;es &agrave; tout moment par e-mail ou WhatsApp.</p>
+</div>
+</div>
+
+<div id="mrgpd" class="modal" style="align-items:flex-start;padding-top:30px;">
+  <div class="mc" style="max-width:720px;margin:auto;line-height:1.6;font-size:.9rem;color:#334155;">
+    <span class="close" onclick="cm('mrgpd')">&times;</span>
+    <h2 style="margin-top:0;color:#0f172a;">Politique de Confidentialit&eacute; (RGPD)</h2>
+    <h3>1. Donn&eacute;es collect&eacute;es</h3>
+    <p>Conform&eacute;ment au R&egrave;glement G&eacute;n&eacute;ral sur la Protection des Donn&eacute;es (RGPD - UE 2016/679), Dar3D collecte uniquement les donn&eacute;es strictement n&eacute;cessaires au traitement des demandes : nom, pr&eacute;nom, num&eacute;ro T&eacute;l&eacute;phone / Email/t&eacute;l&eacute;phone, et adresse du bien (pour les propri&eacute;taires).</p>
+    <h3>2. Finalit&eacute; et confidentialit&eacute;</h3>
+    <p>Vos donn&eacute;es sont utilis&eacute;es exclusivement pour la gestion des visites 3D, le suivi des r&eacute;servations et la mise en relation s&eacute;curis&eacute;e. Les coordonn&eacute;es des propri&eacute;taires restent strictement confidentielles et ne sont jamais vendues ni c&eacute;d&eacute;es &agrave; des tiers.</p>
+    <h3>3. Dur&eacute;e de conservation</h3>
+    <p>Les donn&eacute;es des prospects et propri&eacute;taires sont conserv&eacute;es pendant la dur&eacute;e n&eacute;cessaire &agrave; la relation commerciale et au maximum <b>3 ans</b> apr&egrave;s le dernier contact.</p>
+    <h3>4. Vos droits (Acc&egrave;s, Rectification, Suppression)</h3>
+    <p>Vous disposez d'un droit d'acc&egrave;s, de rectification et de suppression de vos donn&eacute;es personnelles &agrave; tout moment en contactant le responsable de traitement &agrave; l'adresse : <b>damifood.contact@gmail.com</b>.</p>
+  </div>
+</div>
+
+
+<div id="munlock" class="modal">
+  <div class="mc" style="max-width:500px;text-align:center;">
+    <span class="close" onclick="cm('munlock')">&times;</span>
+    <div style="font-size:2.5rem;">✅</div>
+    <h2 style="color:#0f766e;margin:8px 0;">Paiement Confirm&eacute; !</h2>
+    <p style="color:#475569;">Votre acompte est s&eacute;curis&eacute;. Voici les coordonn&eacute;es directes du propri&eacute;taire pour finaliser :</p>
+    <div id="unlockInfo" style="background:#ecfdf5;border:2px solid #0f766e;padding:16px;border-radius:10px;font-weight:700;color:#0f172a;margin:15px 0;font-size:1rem;"></div>
+    <p style="font-size:.8rem;color:#64748b;">Pensez &agrave; noter ou faire une capture d'&eacute;cran de ces informations.</p>
+    <button class="btn bbook" onclick="cm('munlock')">Fermer</button>
+  </div>
+</div>
+<script>
+  (async function checkStripeReturn(){
+    const params = new URLSearchParams(window.location.search);
+    const sid = params.get('session_id');
+    const lead = params.get('lead');
+    if(sid && lead){
+      const res = await fetch('/api/unlock?session_id=' + encodeURIComponent(sid) + '&lead=' + encodeURIComponent(lead));
+      const info = await res.json();
+      if(info.unlocked){
+        document.getElementById('unlockInfo').innerHTML = '<div style="color:#0f766e;margin-bottom:6px;">' + info.bienTitre + '</div>' + info.proprioSecret;
+        document.getElementById('munlock').style.display = 'flex';
+        window.history.replaceState({}, document.title, '/');
+      }
+    }
+  })();
+</script>
+
+<footer style="background:#0f172a;color:#94a3b8;padding:28px 5%;margin-top:50px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+  <div><strong style="color:#fff;">Dar<span style="color:#2dd4bf;">3D</span> Maroc</strong> &bull; Plateforme immobili&egrave;re v&eacute;rifi&eacute;e &copy; 2026</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    
+    <a href="/admin.html#inscrits" style="background:#d97706;color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:700;">&#128203; Tableau des inscrits</a>
+  </div>
+</footer>
+</body></html>
+
+
+
+
+
+
+
+<style>div[style*='fixed'], div[class*='modal'], div[id*='modal'] { overflow-y: auto !important; align-items: flex-start !important; padding: 20px 0 !important; } div[style*='fixed'] > div, div[class*='modal'] > div, div[id*='modal'] > div { max-height: none !important; margin: auto !important; }</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
