@@ -112,7 +112,7 @@
     flex-shrink: 0 !important;
   }
 </style>
-</head>
+<link rel="stylesheet" href="https://jsdelivr.net><script src="https://jsdelivr.net></script><style>iframe,video,.viewer-3d,#pano3d{width:100%!important;min-height:68vh!important;border-radius:16px!important;object-fit:cover;}</style></head>
 <body>
 <header>
   <div class="logo">Dar<span>3D</span> Maroc</div>
@@ -377,7 +377,7 @@
     <a href="/admin.html#inscrits" style="background:#d97706;color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:700;">&#128203; Tableau des inscrits</a>
   </div>
 </footer>
-</body></html>
+<script>window.addEventListener("load",()=>setTimeout(()=>{document.querySelectorAll("video").forEach(v=>{v.pause();v.controls=true;let sx=0;v.addEventListener("touchstart",e=>sx=e.touches[0].clientX);v.addEventListener("touchmove",e=>{if(v.duration){const dx=e.touches[0].clientX-sx;sx=e.touches[0].clientX;v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+dx*0.04));}});const t=document.createElement("div");t.textContent="Glissez votre doigt pour avancer/reculer dans la visite";t.style.cssText="background:#0f172a;color:#10b981;font-weight:700;font-size:.82rem;text-align:center;padding:8px;border-radius:10px;margin:8px 0;";v.parentNode.insertBefore(t,v);});const imgs=[...document.querySelectorAll("img")].filter(i=>i.naturalWidth>250&&!i.src.includes("qr"));if(imgs.length&&window.pannellum){const m=imgs[0],b=document.createElement("div");b.id="pano3d";b.style.cssText="width:100%;height:68vh;border-radius:16px;overflow:hidden;margin-bottom:12px;";m.parentNode.insertBefore(b,m);m.style.display="none";const sc={};imgs.forEach((im,idx)=>{sc["s"+idx]={type:"equirectangular",panorama:im.src,autoLoad:true,autoRotate:-2,hotSpots:imgs.length>1?[{pitch:-5,yaw:0,type:"scene",text:"Piece suivante",sceneId:"s"+((idx+1)%imgs.length)}]:[]};});pannellum.viewer("pano3d",{default:{firstScene:"s0",sceneFadeDuration:800},scenes:sc});}},900));</script></body></html>
 
 
 
