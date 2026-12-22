@@ -68,5 +68,7 @@ app.get('/legal', (req, res) => {
   res.send(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Mentions Légales & RGPD</title><style>body{font-family:system-ui;max-width:800px;margin:30px auto;padding:20px;line-height:1.6;background:#f8fafc}pre{white-space:pre-wrap;font-family:inherit;background:#fff;padding:24px;border-radius:10px;border:1px solid #e2e8f0}</style></head><body><pre>${cgu}\n\n---\n\n${rgpd}</pre></body></html>`);
 });
 
+
+const path=require("path");fs.mkdirSync(path.join(__dirname,"public/uploads"),{recursive:true});app.post("/api/upload",express.raw({type:"*/*",limit:"50mb"}),(req,res)=>{const ext=(req.headers["x-ext"]||"jpg").replace(/[^a-z0-9]/gi,"");const name="bien_"+Date.now()+"."+ext;fs.writeFileSync(path.join(__dirname,"public/uploads",name),req.body);res.json({url:"/uploads/"+name});});
 app.listen(PORT, () => console.log(`VitrineImmo QR prêt sur le port ${PORT}`));
 
