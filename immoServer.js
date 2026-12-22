@@ -69,6 +69,6 @@ app.get('/legal', (req, res) => {
 });
 
 
-const path=require("path");fs.mkdirSync(path.join(__dirname,"public/uploads"),{recursive:true});app.post("/api/upload",express.raw({type:"*/*",limit:"50mb"}),(req,res)=>{const ext=(req.headers["x-ext"]||"jpg").replace(/[^a-z0-9]/gi,"");const name="bien_"+Date.now()+"."+ext;fs.writeFileSync(path.join(__dirname,"public/uploads",name),req.body);res.json({url:"/uploads/"+name});});
+fs.mkdirSync(require("path").join(__dirname,"public/uploads"),{recursive:true});app.post("/api/upload",express.raw({type:"*/*",limit:"50mb"}),(req,res)=>{const ext=(req.headers["x-ext"]||"jpg").replace(/[^a-z0-9]/gi,"");const name="bien_"+Date.now()+"."+ext;fs.writeFileSync(require("path").join(__dirname,"public/uploads",name),req.body);res.json({url:"/uploads/"+name});});
 app.listen(PORT, () => console.log(`VitrineImmo QR prêt sur le port ${PORT}`));
 
