@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
 const fs = require('fs');
@@ -72,5 +72,6 @@ app.get('/legal', (req, res) => {
 
 
 fs.mkdirSync(require("path").join(__dirname,"public/uploads"),{recursive:true});app.post("/api/upload",express.raw({type:"*/*",limit:"50mb"}),(req,res)=>{const ext=(req.headers["x-ext"]||"jpg").replace(/[^a-z0-9]/gi,"");const name="bien_"+Date.now()+"."+ext;fs.writeFileSync(require("path").join(__dirname,"public/uploads",name),req.body);res.json({url:"/uploads/"+name});});
+require('./adminPro')(app);
 app.listen(PORT, () => console.log(`VitrineImmo QR prêt sur le port ${PORT}`));
 
