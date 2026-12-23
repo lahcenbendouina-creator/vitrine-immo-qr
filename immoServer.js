@@ -73,6 +73,7 @@ app.get('/legal', (req, res) => {
 
 fs.mkdirSync(require("path").join(__dirname,"public/uploads"),{recursive:true});app.post("/api/upload",express.raw({type:"*/*",limit:"50mb"}),(req,res)=>{const ext=(req.headers["x-ext"]||"jpg").replace(/[^a-z0-9]/gi,"");const name="bien_"+Date.now()+"."+ext;fs.writeFileSync(require("path").join(__dirname,"public/uploads",name),req.body);res.json({url:"/uploads/"+name});});
 app.use(["/admin-pro","/api/admin"],(req,res,next)=>{const h=req.headers.authorization||"";const b=Buffer.from(h.replace("Basic ",""),"base64").toString();if(b==="admin:Salsabil2027!")return next();res.set("WWW-Authenticate","Basic realm=Admin");res.status(401).send("Acces reserve Administrateur");});
+app.use(["/admin-pro","/api/admin","/agence","/agence.html"],(req,res,next)=>{const h=req.headers.authorization||"";const b=Buffer.from(h.replace("Basic ",""),"base64").toString();if(b==="admin:Salsabil2027!")return next();res.set("WWW-Authenticate","Basic realm=Espace Pro");res.status(401).send("Acces reserve aux agences abonnees et a l administrateur");});
 require('./adminPro')(app);
 app.listen(PORT, () => console.log(`VitrineImmo QR prêt sur le port ${PORT}`));
 
