@@ -6,7 +6,7 @@ const QRCode = require('qrcode');
 const app = express();
 const PORT = process.env.PORT || 5003;
 
-app.use((req,res,next)=>{if(req.method==="GET"&&(req.path==="/"||req.path==="/index.html"||req.path.startsWith("/visite")||req.path.startsWith("/uploads")||req.path.includes("mentions")))return next();if(req.method==="POST"&&req.path==="/api/leads")return next();const h=req.headers.authorization||"";const b=Buffer.from(h.replace("Basic ",""),"base64").toString();if(b==="admin:Salsabil2027!")return next();res.set("WWW-Authenticate","Basic realm=Espace Pro Securise");res.status(401).send("Acces reserve aux agences abonnees et a l administrateur");});
+app.use((req,res,next)=>{if(req.method==="GET"&&(req.path==="/"||req.path==="/index.html"||req.path.startsWith("/visite")||req.path.startsWith("/uploads")||req.path.includes("mentions")))return next();if(req.method==="POST"&&req.path==="/api/leads")return next();const h=req.headers.authorization||"";const b=Buffer.from(h.replace("Basic ",""),"base64").toString();if(b==="admin:"+(process.env.ADMIN_PASS||"ChangeMoi2027!"))return next();res.set("WWW-Authenticate","Basic realm=Espace Pro Securise");res.status(401).send("Acces reserve aux agences abonnees et a l administrateur");});
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
