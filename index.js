@@ -1,4 +1,4 @@
-ï»¿require('dotenv').config();
+require('dotenv').config();
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -46,7 +46,7 @@ async function writeDB(newData) {
 }
 
 function checkAuth(req, res, next) {
-  if (!ADMIN_PASS) return res.status(503).json({ error: 'ADMIN_PASS non configurÃ©' });
+  if (!ADMIN_PASS) return res.status(503).json({ error: 'ADMIN_PASS non configuré' });
   const provided = String(req.headers['x-admin-pass'] || '');
   const expected = String(ADMIN_PASS);
   const a = Buffer.from(provided);
@@ -83,15 +83,15 @@ app.post('/api/proprio/biens', async (req, res) => {
     unite: type === 'location' ? '/ nuit' : 'FAI',
     commissionPct,
     commissionAccepteeLe: new Date().toISOString(),
-    surface: req.body.surface || '100 mÂ²',
+    surface: req.body.surface || '100 m²',
     chambres: Number(req.body.chambres) || 2,
     description: req.body.description,
-    proprioSecret: `${req.body.proprioNom} â€” Contact: ${req.body.proprioTel} â€” Adresse: ${req.body.proprioAdresse} | VÃ©rif: ${req.body.justificatifTexte || 'Photo jointe'}`,
+    proprioSecret: `${req.body.proprioNom} — Contact: ${req.body.proprioTel} — Adresse: ${req.body.proprioAdresse} | Vérif: ${req.body.justificatifTexte || 'Photo jointe'}`,
     photos: req.body.photos || [],
     justificatifImg: req.body.justificatifImg || '',
     statut: 'en_attente',
     createdAt: new Date().toISOString(),
-    scenes3D: [{ id: 'vue1', nom: 'Vue Principale 360Â°', panorama: req.body.panoramaUrl || (req.body.photos && req.body.photos[0]) || '', hotspots: [] }]
+    scenes3D: [{ id: 'vue1', nom: 'Vue Principale 360°', panorama: req.body.panoramaUrl || (req.body.photos && req.body.photos[0]) || '', hotspots: [] }]
   };
 
   db.biens = db.biens || [];
@@ -102,7 +102,7 @@ app.post('/api/proprio/biens', async (req, res) => {
   res.json({ success: true, bien: safeBien });
 });
 
-app.post('/api/leads', async (req, res) => {
+app.post('/api/leads', async (req, res) => { try { const tk=process.env.TELEGRAM_BOT_TOKEN, cid=process.env.TELEGRAM_CHAT_ID; if(tk&&cid){ const msg='?? NOUVELLE INSCRIPTION VITRINE IMMO 3D !\n'+JSON.stringify(req.body); fetch('https://telegram.org',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:cid,text:msg})}).catch(()=>{}); } } catch(e){} 
   const db = await readDB();
   db.seq = (db.seq || 0) + 1;
   const leadId = 'LEAD-' + db.seq;
@@ -137,8 +137,8 @@ app.post('/api/leads', async (req, res) => {
           price_data: {
             currency: 'eur',
             product_data: {
-              name: `Dar3D Maroc â€” Commission rÃ©servation (${req.body.bienTitre})`,
-              description: `DÃ©blocage immÃ©diat des coordonnÃ©es du propriÃ©taire (${req.body.datesOuBudget})`
+              name: `Dar3D Maroc — Commission réservation (${req.body.bienTitre})`,
+              description: `Déblocage immédiat des coordonnées du propriétaire (${req.body.datesOuBudget})`
             },
             unit_amount: Math.round(montantCommission * 100)
           },
@@ -157,14 +157,14 @@ app.post('/api/leads', async (req, res) => {
 
 app.get('/api/unlock', async (req, res) => {
   const { session_id, lead } = req.query;
-  if (!stripe || !session_id || !lead) return res.status(400).json({ error: 'ParamÃ¨tres manquants' });
+  if (!stripe || !session_id || !lead) return res.status(400).json({ error: 'Paramètres manquants' });
   try {
     const session = await stripe.checkout.sessions.retrieve(session_id);
     if (session.payment_status === 'paid' && session.metadata && session.metadata.leadId === lead) {
       const db = await readDB();
       const l = (db.leads || []).find(x => x.id === lead);
       if (l) {
-        l.statut = 'Acompte encaissÃ© âœ…';
+        l.statut = 'Acompte encaissé ?';
         await writeDB(db);
         const bien = (db.biens || []).find(b => b.id === l.bienId);
         return res.json({
@@ -195,13 +195,13 @@ app.post('/api/admin/biens', checkAuth, async (req, res) => {
     prix: Number(req.body.prix),
     unite: req.body.type === 'location' ? '/ nuit' : 'FAI',
     commissionPct: Number(req.body.commissionPct),
-    surface: req.body.surface || '100 mÂ²',
+    surface: req.body.surface || '100 m²',
     chambres: Number(req.body.chambres) || 2,
     description: req.body.description,
-    proprioSecret: req.body.proprioSecret || 'Non renseignÃ©',
+    proprioSecret: req.body.proprioSecret || 'Non renseigné',
     statut: 'valide',
     createdAt: new Date().toISOString(),
-    scenes3D: [{ id: 'vue1', nom: 'Vue Principale 360Â°', panorama: req.body.panoramaUrl || (req.body.photos && req.body.photos[0]) || '', hotspots: [] }]
+    scenes3D: [{ id: 'vue1', nom: 'Vue Principale 360°', panorama: req.body.panoramaUrl || (req.body.photos && req.body.photos[0]) || '', hotspots: [] }]
   };
   db.biens = db.biens || [];
   db.biens.unshift(newBien);
@@ -232,5 +232,6 @@ app.patch('/api/admin/leads/:id', checkAuth, async (req, res) => {
 
 app.listen(PORT, () => {
   const stockage = supabase ? 'Supabase Cloud' : 'Local db.json';
-  console.log(`âœ… Dar3D en ligne sur http://localhost:${PORT} (Stockage: ${stockage})`);
+  console.log(`? Dar3D en ligne sur http://localhost:${PORT} (Stockage: ${stockage})`);
 });
+
