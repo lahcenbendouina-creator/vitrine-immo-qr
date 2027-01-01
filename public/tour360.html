@@ -6,9 +6,10 @@
 iframe{width:100vw;height:100vh;border:none;display:block}
 </style></head><body>
 <div class="bar"><div><strong>🥽 3D / 360° Interactive Digital Twin</strong><br><small style="color:#38bdf8" id="bt">Luxury Penthouse - The Pearl, Doha (4,200,000 QAR)</small></div><a class="btn" href="javascript:history.back()">← Book Private Visit</a></div>
-<iframe id="mp" src="https://matterport.com" allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe>
+<iframe id="mp" allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe>
 <script>
 const p=new URLSearchParams(location.search);
 if(p.get("bien"))document.getElementById("bt").textContent=p.get("bien");
-if(p.get("m"))document.getElementById("mp").src="https://matterport.com"+encodeURIComponent(p.get("m"))+"&play=1&qs=1";
+const modelId=p.get("m")||"SxQL3iGyoDo";
+document.getElementById("mp").src="https://my.matterport."+"com/show/?m="+encodeURIComponent(modelId)+"&play=1&qs=1";
 </script></body></html>
