@@ -46,9 +46,7 @@ app.get('/qr.png', async (req, res) => {
   const u = req.query.u || `${req.protocol}://${req.get('host')}/scan?lang=en&agence=Doha%20Prestige%20Realty&bien=Luxury%20Penthouse%20-%20The%20Pearl%20Doha%20(4,200,000%20QAR)`;
   res.type('png').send(await QRCode.toBuffer(u, { width: 300, margin: 2 }));
 });
-app.get('/tour360', (req, res) => {
-  const bien = req.query.bien || 'Luxury Penthouse - The Pearl, Doha';
-  res.send(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>360 Tour</title><link rel="stylesheet" href="https://jsdelivr.net"/><script src="https://jsdelivr.net"></script><style>body,html{margin:0;height:100%;font-family:system-ui;background:#0f172a;color:#fff}#panorama{width:100%;height:100%}.bar{position:fixed;top:12px;left:12px;right:12px;z-index:10;background:rgba(15,23,42,.85);padding:12px 16px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid #38bdf8}.btn{background:#10b981;color:#022c22;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}</style></head><body><div class="bar"><div><strong>🥽 360° View</strong><br><small>${bien}</small></div><a class="btn" href="javascript:history.back()">← Back</a></div><div id="panorama"></div><script>pannellum.viewer('panorama',{type:'equirectangular',panorama:'https://pannellum.org});</script></body></html>`);
+app.get("/tour360", (req, res) => res.sendFile(path.join(__dirname, "public/tour360.html")));</script></body></html>`);
 });
 
 app.get('/scan', (req, res) => {
@@ -98,5 +96,6 @@ app.get("/qatar", (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`VitrineImmo QR prêt sur le port ${PORT}`));
+
 
 

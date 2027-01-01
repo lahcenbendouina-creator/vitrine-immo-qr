@@ -1,14 +1,60 @@
-﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>360° Interactive Tour</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
-<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
-<style>body,html{margin:0;height:100%;font-family:system-ui;background:#0f172a;color:#fff;overflow:hidden}#panorama{width:100%;height:100%}.bar{position:fixed;top:12px;left:12px;right:12px;z-index:10;background:rgba(15,23,42,.9);padding:12px 16px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid #38bdf8}.btn{background:#10b981;color:#022c22;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}.rooms{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:8px;background:rgba(15,23,42,.9);padding:8px 12px;border-radius:30px;border:1px solid #334155}.rb{background:#1e293b;color:#fff;border:1px solid #38bdf8;padding:6px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:700}</style></head>
-<body><div class="bar"><div><strong>🥽 360° Interactive Tour</strong><br><small style="color:#94a3b8" id="btitle">Luxury Penthouse - The Pearl, Doha</small></div><a class="btn" href="javascript:history.back()">← Book Visit</a></div>
-<div id="panorama"></div>
-<div class="rooms"><button class="rb" onclick="loadRoom('Main Living Room • Sea View','#0284c7')">🛋️ Living Room</button><button class="rb" onclick="loadRoom('Panoramic Marina Terrace','#059669')">🌅 Marina Terrace</button><button class="rb" onclick="loadRoom('Master Suite • West Bay Skyline','#7c3aed')">🛏️ Master Suite</button></div>
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>360° Virtual Tour</title>
+<style>
+*{box-sizing:border-box}body,html{margin:0;height:100%;font-family:system-ui,sans-serif;background:#090d16;color:#fff;overflow:hidden;user-select:none}
+.bar{position:fixed;top:14px;left:14px;right:14px;z-index:20;background:rgba(15,23,42,.88);backdrop-filter:blur(8px);padding:12px 18px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;border:1px solid #38bdf8}
+.btn{background:#10b981;color:#022c22;padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:800;font-size:13px}
+#stage{width:100vw;height:100vh;cursor:grab;position:relative;overflow:hidden}
+#stage:active{cursor:grabbing}
+#pano{height:100%;width:300vw;display:flex;transition:transform .05s linear;background-size:cover;background-position:center}
+.hud{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:10px;background:rgba(15,23,42,.9);padding:10px 14px;border-radius:30px;border:1px solid #334155;flex-wrap:wrap;justify-content:center}
+.rb{background:#1e293b;color:#fff;border:1px solid #38bdf8;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700}
+.rb.act{background:#38bdf8;color:#0f172a}
+.hint{position:fixed;top:85px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:6px 14px;border-radius:20px;font-size:12px;color:#cbd5e1;pointer-events:none}
+</style></head><body>
+<div class="bar"><div><strong>🥽 360° Immersive Virtual Tour</strong><br><small style="color:#38bdf8" id="bt">Luxury Penthouse - The Pearl, Doha</small></div><a class="btn" href="javascript:history.back()">← Book Visit</a></div>
+<div class="hint">↔️ Drag with finger or mouse to explore 360°</div>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div class="hud"><button class="rb act" id="b0" onclick="setRoom(0)">🛋️ Living Room (Sea View)</button><button class="rb" id="b1" onclick="setRoom(1)">🌅 Marina Terrace</button><button class="rb" id="b2" onclick="setRoom(2)">🛏️ Master Suite</button></div>
 <script>
-const bien=new URLSearchParams(location.search).get("bien")||"Luxury Penthouse - The Pearl, Doha";
-document.getElementById("btitle").textContent=bien;
-function makePano(title,c1){const c=document.createElement("canvas");c.width=2048;c.height=1024;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,0,1024);g.addColorStop(0,c1);g.addColorStop(0.5,"#e0f2fe");g.addColorStop(0.51,"#cbd5e1");g.addColorStop(1,"#1e293b");x.fillStyle=g;x.fillRect(0,0,2048,1024);x.fillStyle="rgba(255,255,255,0.22)";for(let i=0;i<16;i++){x.fillRect(i*128+14,200,100,300);}x.fillStyle="#0f172a";x.font="bold 44px sans-serif";x.textAlign="center";x.fillText(title.toUpperCase(),1024,470);x.font="28px sans-serif";x.fillText("Drag to look around 360° • "+bien,1024,530);return c.toDataURL("image/jpeg",0.9);}
-let v=null;function loadRoom(t,c){if(v)v.destroy();v=pannellum.viewer("panorama",{type:"equirectangular",panorama:makePano(t,c),autoLoad:true,autoRotate:-3});}
-loadRoom("Main Living Room • Sea View","#0284c7");
+const bien=new URLSearchParams(location.search).get("bien")||"Luxury Penthouse - The Pearl, Doha (4,200,000 QAR)";
+document.getElementById("bt").textContent=bien;
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+let w,h,yaw=0,drag=false,lx=0,room=0;
+function resize(){w=cv.width=innerWidth;h=cv.height=innerHeight;}
+addEventListener("resize",resize);resize();
+const rooms=[
+  {name:"PANORAMIC LIVING ROOM • SEA VIEW",sky:"#0284c7",sea:"#0369a1",floor:"#d6cfc7",accent:"#38bdf8"},
+  {name:"PRIVATE MARINA TERRACE • THE PEARL",sky:"#ea580c",sea:"#1d4ed8",floor:"#94a3b8",accent:"#fbbf24"},
+  {name:"MASTER SUITE • WEST BAY SKYLINE",sky:"#1e1b4b",sea:"#0f172a",floor:"#cbd5e1",accent:"#a855f7"}
+];
+function setRoom(r){room=r;[0,1,2].forEach(i=>document.getElementById("b"+i).classList.toggle("act",i===r));}
+function draw(){
+  const R=rooms[room],hor=h*0.52;
+  const g1=ctx.createLinearGradient(0,0,0,hor);g1.addColorStop(0,R.sky);g1.addColorStop(1,"#bae6fd");
+  ctx.fillStyle=g1;ctx.fillRect(0,0,w,hor);
+  ctx.fillStyle=R.sea;ctx.fillRect(0,hor*0.78,w,hor*0.22);
+  const g2=ctx.createLinearGradient(0,hor,0,h);g2.addColorStop(0,R.floor);g2.addColorStop(1,"#475569");
+  ctx.fillStyle=g2;ctx.fillRect(0,hor,w,h-hor);
+  const span=w*2;const off=((yaw%span)+span)%span;
+  for(let k=-1;k<=2;k++){
+    const bx=k*span-off;
+    for(let i=0;i<8;i++){
+      const x=bx+i*(span/8),bw=span/11,bh=90+(i*37)%140;
+      ctx.fillStyle="rgba(15,23,42,0.55)";ctx.fillRect(x,hor*0.78-bh,bw,bh);
+      ctx.fillStyle=R.accent;for(let wy=12;wy<bh-15;wy+=22)for(let wx=10;wx<bw-12;wx+=18)ctx.fillRect(x+wx,hor*0.78-bh+wy,8,10);
+    }
+    ctx.strokeStyle="rgba(255,255,255,0.45)";ctx.lineWidth=6;
+    for(let p=0;p<6;p++){ctx.strokeRect(bx+p*(span/6),h*0.14,span/6,h*0.74);}
+    ctx.fillStyle="rgba(15,23,42,0.75)";ctx.fillRect(bx+span*0.22,hor-34,span*0.56,56);
+    ctx.fillStyle="#fff";ctx.font="bold 18px system-ui";ctx.textAlign="center";
+    ctx.fillText(R.name+"  •  360° LIVE VIEW",bx+span*0.5,hor);
+  }
+  if(!drag)yaw+=0.6;
+  requestAnimationFrame(draw);
+}
+draw();
+cv.onmousedown=e=>{drag=true;lx=e.clientX;};onmouseup=()=>drag=false;
+onmousemove=e=>{if(drag){yaw-=(e.clientX-lx)*1.5;lx=e.clientX;}};
+cv.ontouchstart=e=>{drag=true;lx=e.touches[0].clientX;};ontouchend=()=>drag=false;
+cv.ontouchmove=e=>{if(drag){yaw-=(e.touches[0].clientX-lx)*1.5;lx=e.touches[0].clientX;}};
 </script></body></html>
