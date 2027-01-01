@@ -1,0 +1,22 @@
+﻿[
+  {
+    "date": "01/01/2027 19:15 (Doha)",
+    "agence": "Doha Prestige Realty",
+    "bien": "Luxury Penthouse - The Pearl, Doha (4,200,000 QAR)",
+    "projet": "Schedule a private viewing",
+    "nom": "Tariq Al-Mansoor",
+    "telephone": "+974 5512 3456",
+    "message": "Available tomorrow at 6 PM or Saturday morning",
+    "rgpdConsent": true
+  },
+  {
+    "date": "01/01/2027 17:10 (Paris)",
+    "agence": "Agence Immo Noyelles-Lens",
+    "bien": "Maison 4 chambres avec jardin - 215 000 €",
+    "projet": "Planifier une visite",
+    "nom": "Thomas Laurent",
+    "telephone": "06 12 34 56 78",
+    "message": "Disponible en fin de journée après 18h",
+    "rgpdConsent": true
+  }
+]
