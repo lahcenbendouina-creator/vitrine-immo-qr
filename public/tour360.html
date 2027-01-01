@@ -1,60 +1,56 @@
-﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>360° Virtual Tour</title>
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D 360° Virtual Tour</title>
+<script src="https://cloudflare.com"></script>
 <style>
 *{box-sizing:border-box}body,html{margin:0;height:100%;font-family:system-ui,sans-serif;background:#090d16;color:#fff;overflow:hidden;user-select:none}
 .bar{position:fixed;top:14px;left:14px;right:14px;z-index:20;background:rgba(15,23,42,.88);backdrop-filter:blur(8px);padding:12px 18px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;border:1px solid #38bdf8}
 .btn{background:#10b981;color:#022c22;padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:800;font-size:13px}
-#stage{width:100vw;height:100vh;cursor:grab;position:relative;overflow:hidden}
-#stage:active{cursor:grabbing}
-#pano{height:100%;width:300vw;display:flex;transition:transform .05s linear;background-size:cover;background-position:center}
 .hud{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:10px;background:rgba(15,23,42,.9);padding:10px 14px;border-radius:30px;border:1px solid #334155;flex-wrap:wrap;justify-content:center}
 .rb{background:#1e293b;color:#fff;border:1px solid #38bdf8;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700}
 .rb.act{background:#38bdf8;color:#0f172a}
-.hint{position:fixed;top:85px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:6px 14px;border-radius:20px;font-size:12px;color:#cbd5e1;pointer-events:none}
+.hint{position:fixed;top:85px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);padding:6px 14px;border-radius:20px;font-size:12px;color:#cbd5e1;pointer-events:none}
 </style></head><body>
-<div class="bar"><div><strong>🥽 360° Immersive Virtual Tour</strong><br><small style="color:#38bdf8" id="bt">Luxury Penthouse - The Pearl, Doha</small></div><a class="btn" href="javascript:history.back()">← Book Visit</a></div>
-<div class="hint">↔️ Drag with finger or mouse to explore 360°</div>
-<div id="stage"><canvas id="cv"></canvas></div>
-<div class="hud"><button class="rb act" id="b0" onclick="setRoom(0)">🛋️ Living Room (Sea View)</button><button class="rb" id="b1" onclick="setRoom(1)">🌅 Marina Terrace</button><button class="rb" id="b2" onclick="setRoom(2)">🛏️ Master Suite</button></div>
+<div class="bar"><div><strong>🥽 True 3D / 360° Spherical Tour</strong><br><small style="color:#38bdf8" id="bt">Luxury Penthouse - The Pearl, Doha</small></div><a class="btn" href="javascript:history.back()">← Book Visit</a></div>
+<div class="hint">🔄 Drag up/down/left/right to look around the 3D room</div>
+<div id="c"></div>
+<div class="hud"><button class="rb act" id="b0" onclick="setRoom(0)">🛋️ Living Room</button><button class="rb" id="b1" onclick="setRoom(1)">🌅 Marina Terrace</button><button class="rb" id="b2" onclick="setRoom(2)">🛏️ Master Suite</button></div>
 <script>
 const bien=new URLSearchParams(location.search).get("bien")||"Luxury Penthouse - The Pearl, Doha (4,200,000 QAR)";
 document.getElementById("bt").textContent=bien;
-const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
-let w,h,yaw=0,drag=false,lx=0,room=0;
-function resize(){w=cv.width=innerWidth;h=cv.height=innerHeight;}
-addEventListener("resize",resize);resize();
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,1000);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);document.getElementById("c").appendChild(ren.domElement);
 const rooms=[
-  {name:"PANORAMIC LIVING ROOM • SEA VIEW",sky:"#0284c7",sea:"#0369a1",floor:"#d6cfc7",accent:"#38bdf8"},
-  {name:"PRIVATE MARINA TERRACE • THE PEARL",sky:"#ea580c",sea:"#1d4ed8",floor:"#94a3b8",accent:"#fbbf24"},
-  {name:"MASTER SUITE • WEST BAY SKYLINE",sky:"#1e1b4b",sea:"#0f172a",floor:"#cbd5e1",accent:"#a855f7"}
+  {name:"LIVING ROOM • SEA VIEW",wall:"#f8fafc",floor:"#e2e8f0",sky:"#0284c7",accent:"#38bdf8"},
+  {name:"MARINA TERRACE • THE PEARL",wall:"#fef3c7",floor:"#cbd5e1",sky:"#ea580c",accent:"#f59e0b"},
+  {name:"MASTER SUITE • WEST BAY",wall:"#1e293b",floor:"#334155",sky:"#0f172a",accent:"#a855f7"}
 ];
-function setRoom(r){room=r;[0,1,2].forEach(i=>document.getElementById("b"+i).classList.toggle("act",i===r));}
-function draw(){
-  const R=rooms[room],hor=h*0.52;
-  const g1=ctx.createLinearGradient(0,0,0,hor);g1.addColorStop(0,R.sky);g1.addColorStop(1,"#bae6fd");
-  ctx.fillStyle=g1;ctx.fillRect(0,0,w,hor);
-  ctx.fillStyle=R.sea;ctx.fillRect(0,hor*0.78,w,hor*0.22);
-  const g2=ctx.createLinearGradient(0,hor,0,h);g2.addColorStop(0,R.floor);g2.addColorStop(1,"#475569");
-  ctx.fillStyle=g2;ctx.fillRect(0,hor,w,h-hor);
-  const span=w*2;const off=((yaw%span)+span)%span;
-  for(let k=-1;k<=2;k++){
-    const bx=k*span-off;
-    for(let i=0;i<8;i++){
-      const x=bx+i*(span/8),bw=span/11,bh=90+(i*37)%140;
-      ctx.fillStyle="rgba(15,23,42,0.55)";ctx.fillRect(x,hor*0.78-bh,bw,bh);
-      ctx.fillStyle=R.accent;for(let wy=12;wy<bh-15;wy+=22)for(let wx=10;wx<bw-12;wx+=18)ctx.fillRect(x+wx,hor*0.78-bh+wy,8,10);
-    }
-    ctx.strokeStyle="rgba(255,255,255,0.45)";ctx.lineWidth=6;
-    for(let p=0;p<6;p++){ctx.strokeRect(bx+p*(span/6),h*0.14,span/6,h*0.74);}
-    ctx.fillStyle="rgba(15,23,42,0.75)";ctx.fillRect(bx+span*0.22,hor-34,span*0.56,56);
-    ctx.fillStyle="#fff";ctx.font="bold 18px system-ui";ctx.textAlign="center";
-    ctx.fillText(R.name+"  •  360° LIVE VIEW",bx+span*0.5,hor);
-  }
-  if(!drag)yaw+=0.6;
-  requestAnimationFrame(draw);
+function buildTex(r){
+  const cv=document.createElement("canvas");cv.width=2048;cv.height=1024;const x=cv.getContext("2d");
+  x.fillStyle="#0f172a";x.fillRect(0,0,2048,240);
+  x.fillStyle=r.wall;x.fillRect(0,240,2048,540);
+  x.fillStyle=r.floor;x.fillRect(0,780,2048,244);
+  for(let i=0;i<2048;i+=128){x.strokeStyle="rgba(100,116,139,0.25)";x.strokeRect(i,780,128,122);x.strokeRect(i+64,902,128,122);}
+  const g=x.createLinearGradient(0,280,0,720);g.addColorStop(0,r.sky);g.addColorStop(1,"#bae6fd");
+  x.fillStyle=g;x.fillRect(140,280,820,440);
+  x.fillStyle="#0f172a";for(let b=0;b<7;b++){const bh=80+(b*43)%150;x.fillRect(180+b*110,640-bh,70,bh);x.fillStyle=r.accent;for(let wy=12;wy<bh-12;wy+=22)x.fillRect(195+b*110,640-bh+wy,40,8);x.fillStyle="#0f172a";}
+  x.strokeStyle="#334155";x.lineWidth=14;x.strokeRect(140,280,820,440);x.beginPath();x.moveTo(550,280);x.lineTo(550,720);x.stroke();
+  x.fillStyle="#1e293b";x.fillRect(1120,480,460,240);x.fillStyle=r.accent;x.fillRect(1140,460,420,40);
+  x.fillStyle="#0f172a";x.fillRect(1680,340,240,380);x.fillStyle=r.accent;x.font="bold 30px system-ui";x.textAlign="center";x.fillText(r.name,1800,520);
+  const t=new THREE.CanvasTexture(cv);t.wrapS=THREE.RepeatWrapping;t.repeat.x=-1;return t;
 }
-draw();
-cv.onmousedown=e=>{drag=true;lx=e.clientX;};onmouseup=()=>drag=false;
-onmousemove=e=>{if(drag){yaw-=(e.clientX-lx)*1.5;lx=e.clientX;}};
-cv.ontouchstart=e=>{drag=true;lx=e.touches[0].clientX;};ontouchend=()=>drag=false;
-cv.ontouchmove=e=>{if(drag){yaw-=(e.touches[0].clientX-lx)*1.5;lx=e.touches[0].clientX;}};
+const geo=new THREE.SphereGeometry(50,60,40),mat=new THREE.MeshBasicMaterial({map:buildTex(rooms[0]),side:THREE.BackSide});
+const sphere=new THREE.Mesh(geo,mat);scene.add(sphere);
+function setRoom(i){mat.map=buildTex(rooms[i]);mat.needsUpdate=true;[0,1,2].forEach(k=>document.getElementById("b"+k).classList.toggle("act",k===i));}
+let lon=0,lat=0,drag=false,sx=0,sy=0,slon=0,slat=0;
+onmousedown=e=>{drag=true;sx=e.clientX;sy=e.clientY;slon=lon;slat=lat;};onmouseup=()=>drag=false;
+onmousemove=e=>{if(drag){lon=(sx-e.clientX)*0.2+slon;lat=(e.clientY-sy)*0.2+slat;}};
+ontouchstart=e=>{drag=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;slon=lon;slat=lat;};ontouchend=()=>drag=false;
+ontouchmove=e=>{if(drag){lon=(sx-e.touches[0].clientX)*0.25+slon;lat=(e.touches[0].clientY-sy)*0.25+slat;}};
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
+function anim(){
+  if(!drag)lon+=0.08;
+  lat=Math.max(-85,Math.min(85,lat));
+  const phi=THREE.MathUtils.degToRad(90-lat),theta=THREE.MathUtils.degToRad(lon);
+  cam.lookAt(50*Math.sin(phi)*Math.cos(theta),50*Math.cos(phi),50*Math.sin(phi)*Math.sin(theta));
+  ren.render(scene,cam);requestAnimationFrame(anim);
+}anim();
 </script></body></html>
