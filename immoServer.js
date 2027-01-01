@@ -98,3 +98,4 @@ app.get("/qatar", (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`VitrineImmo QR prêt sur le port ${PORT}`));
+
