@@ -46,8 +46,7 @@ app.get('/qr.png', async (req, res) => {
   const u = req.query.u || `${req.protocol}://${req.get('host')}/scan?lang=en&agence=Doha%20Prestige%20Realty&bien=Luxury%20Penthouse%20-%20The%20Pearl%20Doha%20(4,200,000%20QAR)`;
   res.type('png').send(await QRCode.toBuffer(u, { width: 300, margin: 2 }));
 });
-app.get("/tour360", (req, res) => res.sendFile(path.join(__dirname, "public/tour360.html")));</script></body></html>`);
-});
+app.get("/tour360", (req, res) => res.sendFile(path.join(__dirname, "public/tour360.html")));
 
 app.get('/scan', (req, res) => {
   const isEn = req.query.lang === 'en';
@@ -96,6 +95,7 @@ app.get("/qatar", (req, res) => {
 });
 
 app.listen(PORT, () => console.log(`VitrineImmo QR prêt sur le port ${PORT}`));
+
 
 
 
