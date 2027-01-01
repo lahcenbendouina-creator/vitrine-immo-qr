@@ -41,7 +41,7 @@ async function saveLead(d) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(list, null, 2), 'utf8');
 }
 
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'home.html')));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public/index.html')));
 app.get('/qr.png', async (req, res) => {
   const u = req.query.u || `${req.protocol}://${req.get('host')}/scan?lang=en&agence=Doha%20Prestige%20Realty&bien=Luxury%20Penthouse%20-%20The%20Pearl%20Doha%20(4,200,000%20QAR)`;
   res.type('png').send(await QRCode.toBuffer(u, { width: 300, margin: 2 }));
